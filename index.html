@@ -1295,7 +1295,7 @@ function drawWorkCart(){
    for(let n=1;n<=quantityLimits;n++){const opt=document.createElement('option');opt.value=String(n);opt.textContent=String(n);qty.append(opt)}
    const current=Number(it.quantity)||1;qty.value=String(Math.max(1,Math.min(quantityLimits,current)));
    it.quantity=Number(qty.value);
-   qty.addEventListener('change',()=>{const prev=Number(it.quantity)||1;const unit=it.name==='Шприцовка'?150:(Number(it.price)||2000)/prev;it.quantity=Number(qty.value);it.price=Math.round(unit*it.quantity);drawWorkCart()});
+   qty.addEventListener('change',()=>{const prev=Number(it.quantity)||1;const unit=it.name==='Шприцовка'?250:(Number(it.price)||2000)/prev;it.quantity=Number(qty.value);it.price=Math.round(unit*it.quantity);drawWorkCart()});
    row.append(name,qty);
   }
   const price=document.createElement('input');price.type='number';price.min='0';price.step='1';price.inputMode='decimal';price.value=it.price;price.style.cssText='width:100px!important;min-width:85px!important';price.setAttribute('aria-label','Цена: '+it.name);
